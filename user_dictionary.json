@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "User Dictionary mapping spoken phrases to precise user intentions for OpenCode prompts",
+  "mappings": {
+    "fix the bug in the main file": "Analyze the entry point file, locate any runtime errors or exceptions, and refactor the code to fix the issue robustly.",
+    "make it compact": "Refactor the user interface or layout to be compact, space-efficient, and precisely proportioned according to retro aesthetics.",
+    "add a new tool": "Implement a new tool function with full parameter validation, schema definitions, and proper error handling."
+  }
+}

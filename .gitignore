@@ -1,0 +1,15 @@
+# Downloaded voice model (python tts.py --download)
+models/
+
+# Personal / generated per machine
+config.json
+transcripts/
+latest_prompt.txt
+*.lnk
+
+# Python / Node
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
