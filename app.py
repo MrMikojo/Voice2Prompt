@@ -9,8 +9,17 @@ Keys: Space = mute, Esc = stop the assistant talking, Ctrl+D = draft prompt.
 import math
 import os
 import queue
+import sys
 import time
 import tkinter as tk
+
+if sys.stdout is None or sys.stderr is None:
+    # Started without a console (pythonw / the shortcut): send output to a log
+    # so libraries that print or show progress bars don't crash.
+    _log = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "app.log"),
+                "a", encoding="utf-8", buffering=1)
+    sys.stdout = sys.stdout or _log
+    sys.stderr = sys.stderr or _log
 from datetime import datetime
 from tkinter import messagebox, ttk
 
@@ -44,6 +53,12 @@ class CallApp(tk.Tk):
         super().__init__()
         self.cfg = load_config()
         self.title("Voice2Prompt")
+        icon = os.path.join(APP_DIR, "icon.ico")
+        if os.path.exists(icon):
+            try:
+                self.iconbitmap(default=icon)
+            except tk.TclError:
+                pass
         self.geometry("520x800")
         self.minsize(440, 640)
         self.configure(bg=BG)

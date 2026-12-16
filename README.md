@@ -30,6 +30,9 @@ ollama pull qwen3.5:4b
 
 Run `run.bat` (or `python app.py`).
 
+For a Desktop and Start menu shortcut that opens the app without a console
+window, run `python make_shortcut.py` once. Console output then goes to `app.log`.
+
 **Keys:** Space mute · Esc stop the assistant talking · Ctrl+D draft prompt · Ctrl+, settings
 
 **Use headphones if you can.** Without echo cancellation the mic can hear the assistant. To compensate, interrupting needs louder speech while it talks (`barge_in_ratio`). On speakers, raise that value if it interrupts itself, or set `barge_in` to `false`.
